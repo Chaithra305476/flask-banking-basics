@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card shadow p-4">
+      <h3 class="text-center text-primary mb-4">Your Balance: ₹{{ balance }}</h3>
+      <form method="post" class="row g-2">
+        <div class="col-md-4">
+          <select name="type" class="form-select">
+            <option value="Deposit">Deposit</option>
+            <option value="Withdraw">Withdraw</option>
+          </select>
+        </div>
+        <div class="col-md-5">
+          <input type="number" name="amount" placeholder="Enter amount" step="0.01" class="form-control" required>
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-success w-100">Submit</button>
+        </div>
+      </form>
+      <hr>
+      <h5>Transaction History</h5>
+      <table class="table table-striped">
+        <tr><th>Type</th><th>Amount (₹)</th><th>Date</th></tr>
+        {% for t in txns %}
+        <tr><td>{{ t[2] }}</td><td>{{ t[3] }}</td><td>{{ t[4] }}</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
